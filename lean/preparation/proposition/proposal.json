@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$, let $a(n)$ be the least positive integer $k$ satisfying\n\n$$\\frac{1}{18}-\\sum_{h=1}^{k}\\frac{1}{h(h+1)(h+2)(h+3)}<\\frac{1}{n^3}.$$",
+      "id": "least-positive-index",
+      "lean_fragment": "noncomputable def oudraA248186Residual (k : ℕ) : ℝ :=\n  1 / 18 - ∑ h ∈ Finset.Icc 1 k,\n    1 / ((h : ℝ) * ((h : ℝ) + 1) * ((h : ℝ) + 2) * ((h : ℝ) + 3))\n\nnoncomputable def oudraA248186R : ℝ := (3 : ℝ) ^ (-(1 : ℝ) / 3)\n\ndef oudraA248186IsSourceSequence (A : ℕ → ℕ) : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    IsLeast {k : ℕ | 1 ≤ k ∧ oudraA248186Residual k < 1 / (n : ℝ) ^ 3} (A n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $a(n)$ exists for every positive integer $n$.",
+      "id": "sequence-exists",
+      "lean_fragment": "(∃ A : ℕ → ℕ, oudraA248186IsSourceSequence A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $r=3^{-1/3}$.",
+      "id": "real-power-constant",
+      "lean_fragment": "noncomputable def oudraA248186R : ℝ := (3 : ℝ) ^ (-(1 : ℝ) / 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove Oudra’s conjecture that for every integer $n>2$,\n\n$$a(n)=\\left\\lfloor rn+\\frac{r^2}{n}-1\\right\\rfloor.$$",
+      "id": "floor-identity",
+      "lean_fragment": "    ∀ A : ℕ → ℕ, oudraA248186IsSourceSequence A → ∀ n : ℕ, 2 < n →\n      (A n : ℤ) = ⌊oudraA248186R * (n : ℝ) + oudraA248186R ^ 2 / (n : ℝ) - 1⌋",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-770cc2377b6f170e0615f702bfa9f8b71d89eb30",
+  "reading": {
+    "en": {
+      "contribution": "The target records existence of the least positive truncation index at every positive input and its exact integer floor formula from index three onward.",
+      "credit": "Clark Kimberling contributed the sequence in 2014. Ridouane Oudra signed the floor conjecture on 6 October 2023. The pinned Trureturing theorem proves the complete Lean target.",
+      "motivation": "OEIS A248186 measures how far to truncate a reciprocal-product series to get below an index-dependent error tolerance.",
+      "statement": "For every positive integer $n$, let $a(n)$ be the least positive integer $k$ satisfying\n\n$$\\frac{1}{18}-\\sum_{h=1}^{k}\\frac{1}{h(h+1)(h+2)(h+3)}<\\frac{1}{n^3}.$$\n\nShow that $a(n)$ exists for every positive integer $n$. Set $r=3^{-1/3}$. Prove Oudra’s conjecture that for every integer $n>2$,\n\n$$a(n)=\\left\\lfloor rn+\\frac{r^2}{n}-1\\right\\rfloor.$$",
+      "title": "Oudra’s floor formula conjecture for the least truncation index in OEIS A248186"
+    },
+    "zh": {
+      "contribution": "冻结目标要求对每个正整数下标证明最小截断下标存在，并自下标三起给出其精确下取整公式。",
+      "credit": "Clark Kimberling 于 2014 年提交数列，Ridouane Oudra 于 2023 年 10 月 6 日署名提出下取整公式猜想。固定版本的 Trureturing 定理证明整个 Lean 目标。",
+      "motivation": "OEIS A248186 用最小截断下标衡量四个连续因子的乘积的倒数级数达到指定误差所需的项数。",
+      "statement": "对每个正整数 $n$，令 $a(n)$ 为满足下式的最小正整数 $k$。\n\n$$\\frac{1}{18}-\\sum_{h=1}^{k}\\frac{1}{h(h+1)(h+2)(h+3)}<\\frac{1}{n^3}.$$\n\n证明对每个正整数 $n$，$a(n)$ 都存在。令 $r=3^{-1/3}$。证明 Oudra 的猜想，即对每个整数 $n>2$，都有\n\n$$a(n)=\\left\\lfloor rn+\\frac{r^2}{n}-1\\right\\rfloor.$$",
+      "title": "Oudra 关于 OEIS A248186 最小截断下标的下取整公式猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-161905-F685-oudra-a248186-cubic-floor",
+  "review_scope": {
+    "boundary_cases": "The source offset starts at n = 1. Inputs one and two are covered by existence. The identity begins at three and A at zero is unconstrained.",
+    "correspondence": {
+      "conclusion": "There exists a source sequence, and every source sequence has the prescribed integer floor value at each natural input exceeding two.",
+      "correspondence": "The decoded bilingual statement, frozen README and frozen Lean agree on the strict threshold, leastness, real power and the complete expression inside the integer floor.",
+      "definitions": "The real residual is one eighteenth minus the sum over h from one through k, and the sequence takes the least positive k at which the real residual is strictly below one over n cubed.",
+      "hypotheses": "The existence obligation uses every natural input n with 1 ≤ n and only positive candidate indices k. The floor identity assumes a source sequence and 2 < n.",
+      "reviewer": "site-review-3WTgY5B_K1DKLuDvvVeEtIL3lS2tMdMzbRKxBx05tFE",
+      "scope": "The frozen target formalizes the signed A248186 formula and makes existence of its defining sequence explicit. In %C and %Y the other sequence entries appear as context and cross-references.",
+      "source_statement": "OEIS A248186 revision #18 supplies the defining threshold in %N, Oudra’s conjecture in %F and the initial index in %O."
+    },
+    "dependencies": "The frozen Lean file uses Mathlib finite sums, IsLeast, real exponentiation and integer floor. The historical solution is pinned separately in the saved prior-solution reference.",
+    "domains": "The natural numbers index A, n, k and h. Natural indices are cast to the reals in the residual and floor argument. The final equality lives in the integers.",
+    "nonvacuity": "The existential conjunct supplies a source sequence for the subsequent universal implication. The integer index three satisfies the lower bound of the identity.",
+    "preparer": "site-publication-770cc2377b6f170e0615f702bfa9f8b71d89eb30",
+    "reviewer": "site-review-3WTgY5B_K1DKLuDvvVeEtIL3lS2tMdMzbRKxBx05tFE",
+    "source_sha256": "a18eee1db1783975a6232e2e4ed95be9d0f11527f15cb7835c31c716244029ec",
+    "target_digest": "0c9ee1ee87f6e9c37e11f094e6e7c7589340493b164b49f0043598a20b23ce02"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ridouane Oudra"
+    ],
+    "locator": "OEIS A248186, FORMULA (%F), conjecture signed by Ridouane Oudra on 6 October 2023. NAME (%N) defines the least index and OFFSET (%O) starts the sequence at one.",
+    "path": "README.md",
+    "prior_credit": "Clark Kimberling contributed A248186 in 2014. Ridouane Oudra proposed the formula on 6 October 2023. The cited Trureturing Lean theorem establishes existence of the least indices and proves Oudra’s formula on its full range.",
+    "revision": "770cc2377b6f170e0615f702bfa9f8b71d89eb30",
+    "sha256": "a18eee1db1783975a6232e2e4ed95be9d0f11527f15cb7835c31c716244029ec"
+  },
+  "source_digest": "a18eee1db1783975a6232e2e4ed95be9d0f11527f15cb7835c31c716244029ec",
+  "sources": {
+    "README.md": {
+      "sha256": "a18eee1db1783975a6232e2e4ed95be9d0f11527f15cb7835c31c716244029ec"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nnoncomputable def oudraA248186Residual (k : ℕ) : ℝ :=\n  1 / 18 - ∑ h ∈ Finset.Icc 1 k,\n    1 / ((h : ℝ) * ((h : ℝ) + 1) * ((h : ℝ) + 2) * ((h : ℝ) + 3))\n\nnoncomputable def oudraA248186R : ℝ := (3 : ℝ) ^ (-(1 : ℝ) / 3)\n\ndef oudraA248186IsSourceSequence (A : ℕ → ℕ) : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    IsLeast {k : ℕ | 1 ≤ k ∧ oudraA248186Residual k < 1 / (n : ℝ) ^ 3} (A n)\n\ndef wishpool_target_prop : Prop :=\n  (∃ A : ℕ → ℕ, oudraA248186IsSourceSequence A) ∧\n    ∀ A : ℕ → ℕ, oudraA248186IsSourceSequence A → ∀ n : ℕ, 2 < n →\n      (A n : ℤ) = ⌊oudraA248186R * (n : ℝ) + oudraA248186R ^ 2 / (n : ℝ) - 1⌋\n",
+    "state": "preparing",
+    "target_digest": "0c9ee1ee87f6e9c37e11f094e6e7c7589340493b164b49f0043598a20b23ce02"
+  },
+  "target_id": "proposition"
+}

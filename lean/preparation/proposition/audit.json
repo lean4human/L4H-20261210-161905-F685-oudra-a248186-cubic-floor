@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first search index is one and the sum includes both endpoints. The input at zero lies outside the original counting range.",
+      "clause": "least-positive-index",
+      "conclusion": "A n belongs to the admissible set and is at most every element of that set, matching the minimum specified for a(n).",
+      "definitions": "The residual subtracts the sum over Finset.Icc 1 k from 1/18. Each summand is the real reciprocal of the product of h and its next three successors.",
+      "dependencies": "Finite sums and real division encode the threshold. IsLeast on naturals captures membership and leastness in the natural order.",
+      "hypotheses": "Admissibility requires 1 ≤ k and the strict real comparison of the residual with 1/(n cubed). The input guard supplies n ≥ 1.",
+      "nonvacuity": "The entry exhibits positive admissible indices, including its example a(5) = 2. The existential conjunct covers all positive inputs.",
+      "quantifiers": "For a source sequence A and each natural input n with 1 ≤ n, IsLeast asserts membership and comparison with every admissible natural k.",
+      "scope_and_credit": "Kimberling contributed the sequence. The %N definition is read together with the positive search in %e and %t and the input offset in %O.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Existence covers n equal to one and two. The sequence property leaves the value at zero unconstrained.",
+      "clause": "sequence-exists",
+      "conclusion": "A total function realizes the stated least indices simultaneously. Leastness makes its values unique on positive inputs.",
+      "definitions": "The property oudraA248186IsSourceSequence assigns the least positive admissible k to A n for each positive n.",
+      "dependencies": "The existential statement depends on the same residual, positive search domain and strict threshold encoded in IsLeast.",
+      "hypotheses": "The sequence existence conjunct is unconditional. The positive-input guard sits inside the source sequence property.",
+      "nonvacuity": "This conjunct entails that the universal floor implication has an actual source sequence to which it applies.",
+      "quantifiers": "Lean asserts existence of one function A from naturals to naturals whose defining condition holds for every n with 1 ≤ n.",
+      "scope_and_credit": "The README makes well-definedness explicit for the sequence introduced in %N and %O. Oudra’s signed conjecture concerns the subsequent floor identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant is defined independently of n. The separate restriction n > 2 governs the floor expression.",
+      "clause": "real-power-constant",
+      "conclusion": "The same real constant is used in the linear term and squared in the numerator of the correction term.",
+      "definitions": "Lean defines r using real exponentiation of real 3 by the complete exponent negative one divided by real 3.",
+      "dependencies": "Mathlib real exponentiation supplies the inverse cube-root value denoted by the grouped source exponent.",
+      "hypotheses": "The fixed base three is positive. The constant definition has no hypothesis on the sequence or its index.",
+      "nonvacuity": "The base and exponent are fixed real numbers, so the floor identity cannot choose a different r for each input.",
+      "quantifiers": "The source and Lean both use a single constant r throughout the formula for every admissible positive input.",
+      "scope_and_credit": "The constant is part of Oudra’s signed %F formula in the fixed October 2023 version of OEIS A248186.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Inputs one and two fall within the existence obligation. The identity begins at three, exactly as specified by %F.",
+      "clause": "floor-identity",
+      "conclusion": "The integer cast of A n equals the floor of the entire real expression, including the final subtraction of one.",
+      "definitions": "The right side is the integer floor of the real expression r times n plus r squared divided by n minus one.",
+      "dependencies": "The conclusion uses the fixed real r, the cast of n to the reals, and Mathlib’s integer-valued floor of a real.",
+      "hypotheses": "The A hypothesis fixes every positive input by the strict least-index condition. The n hypothesis begins the formula at three.",
+      "nonvacuity": "The existential conjunct witnesses a source sequence, and the lower bound on n includes infinitely many natural inputs.",
+      "quantifiers": "For every natural-valued source sequence A and every natural n with 2 < n, the equality holds at that n.",
+      "scope_and_credit": "Oudra signed the full universal conjecture. Trureturing result at the pinned revision proves its identity and the accompanying existence conjunct.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8759703a6c64d3ab755ae19e6cbb6b6c2800f9049ef8b37e911dde9ab092487a",
+  "repository": "lean4human/L4H-20261210-161905-F685-oudra-a248186-cubic-floor",
+  "reviewer_operation": "site-review-3WTgY5B_K1DKLuDvvVeEtIL3lS2tMdMzbRKxBx05tFE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed OEIS entry contains one signed conjecture in %F. The threshold in %N, the positive search shown in %e and %t, and offset %O determine its sequence. The four anchored clauses cover the defining finite sum and least index, existence for all positive inputs, the real constant and the floor identity on the full stated range. The %C and %Y entries describe related sequences and provide cross-references. The full later Trureturing proof is separately attributed.",
+  "source_digest": "a18eee1db1783975a6232e2e4ed95be9d0f11527f15cb7835c31c716244029ec",
+  "target_id": "proposition"
+}
