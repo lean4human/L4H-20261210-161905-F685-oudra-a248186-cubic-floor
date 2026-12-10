@@ -24,6 +24,30 @@
           "value": "该公式直接由下标算出首次达到给定误差要求的截断位置，省去逐项比较部分和的过程。"
         }
       },
+      "review": {
+        "boundary_cases": "The source offset starts at n = 1. Inputs one and two are covered by existence. The identity begins at three and A at zero is unconstrained.",
+        "correspondence": {
+          "conclusion": "There exists a source sequence, and every source sequence has the prescribed integer floor value at each natural input exceeding two.",
+          "correspondence": "The decoded bilingual statement, frozen README and frozen Lean agree on the strict threshold, leastness, real power and the complete expression inside the integer floor.",
+          "definitions": "The real residual is one eighteenth minus the sum over h from one through k, and the sequence takes the least positive k at which the real residual is strictly below one over n cubed.",
+          "hypotheses": "The existence obligation uses every natural input n with 1 ≤ n and only positive candidate indices k. The floor identity assumes a source sequence and 2 < n.",
+          "reviewer": "site-review-3WTgY5B_K1DKLuDvvVeEtIL3lS2tMdMzbRKxBx05tFE",
+          "scope": "The frozen target formalizes the signed A248186 formula and makes existence of its defining sequence explicit. In %C and %Y the other sequence entries appear as context and cross-references.",
+          "source_statement": "OEIS A248186 revision #18 supplies the defining threshold in %N, Oudra’s conjecture in %F and the initial index in %O."
+        },
+        "dependencies": "The frozen Lean file uses Mathlib finite sums, IsLeast, real exponentiation and integer floor. The historical solution is pinned separately in the saved prior-solution reference.",
+        "domains": "The natural numbers index A, n, k and h. Natural indices are cast to the reals in the residual and floor argument. The final equality lives in the integers.",
+        "evidence": {
+          "audit_sha256": "c10988843716bdf2c6749bdd5d34127f1fbb4af2a3c953d7cc921ade4464840e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8759703a6c64d3ab755ae19e6cbb6b6c2800f9049ef8b37e911dde9ab092487a"
+        },
+        "nonvacuity": "The existential conjunct supplies a source sequence for the subsequent universal implication. The integer index three satisfies the lower bound of the identity.",
+        "preparer": "site-publication-770cc2377b6f170e0615f702bfa9f8b71d89eb30",
+        "reviewer": "site-review-3WTgY5B_K1DKLuDvvVeEtIL3lS2tMdMzbRKxBx05tFE",
+        "source_sha256": "a18eee1db1783975a6232e2e4ed95be9d0f11527f15cb7835c31c716244029ec",
+        "target_digest": "0c9ee1ee87f6e9c37e11f094e6e7c7589340493b164b49f0043598a20b23ce02"
+      },
       "source": {
         "authors": [
           "Ridouane Oudra"
@@ -34,7 +58,7 @@
         "revision": "770cc2377b6f170e0615f702bfa9f8b71d89eb30",
         "sha256": "a18eee1db1783975a6232e2e4ed95be9d0f11527f15cb7835c31c716244029ec"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0c9ee1ee87f6e9c37e11f094e6e7c7589340493b164b49f0043598a20b23ce02"
     }
   }
