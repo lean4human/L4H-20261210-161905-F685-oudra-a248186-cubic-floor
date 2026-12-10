@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-161905-F685-oudra-a248186-cubic-floor",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$, let $a(n)$ be the least positive integer $k$ satisfying\n\n$$\\frac{1}{18}-\\sum_{h=1}^{k}\\frac{1}{h(h+1)(h+2)(h+3)}<\\frac{1}{n^3}.$$\n\nShow that $a(n)$ exists for every positive integer $n$. Set $r=3^{-1/3}$. Prove Oudra’s conjecture that for every integer $n>2$,\n\n$$a(n)=\\left\\lfloor rn+\\frac{r^2}{n}-1\\right\\rfloor.$$",
+          "title": "Oudra’s floor formula conjecture for the least truncation index in OEIS A248186",
+          "value": "The formula replaces the search for the first partial sum within the prescribed tolerance with a direct expression in the index."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a(n)$ 为满足下式的最小正整数 $k$。\n\n$$\\frac{1}{18}-\\sum_{h=1}^{k}\\frac{1}{h(h+1)(h+2)(h+3)}<\\frac{1}{n^3}.$$\n\n证明对每个正整数 $n$，$a(n)$ 都存在。令 $r=3^{-1/3}$。证明 Oudra 的猜想，即对每个整数 $n>2$，都有\n\n$$a(n)=\\left\\lfloor rn+\\frac{r^2}{n}-1\\right\\rfloor.$$",
+          "title": "Oudra 关于 OEIS A248186 最小截断下标的下取整公式猜想",
+          "value": "该公式直接由下标算出首次达到给定误差要求的截断位置，省去逐项比较部分和的过程。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ridouane Oudra"
+        ],
+        "locator": "OEIS A248186, FORMULA (%F), conjecture signed by Ridouane Oudra on 6 October 2023. NAME (%N) defines the least index and OFFSET (%O) starts the sequence at one.",
+        "path": "README.md",
+        "prior_credit": "Clark Kimberling contributed A248186 in 2014. Ridouane Oudra proposed the formula on 6 October 2023. The cited Trureturing Lean theorem establishes existence of the least indices and proves Oudra’s formula on its full range.",
+        "revision": "770cc2377b6f170e0615f702bfa9f8b71d89eb30",
+        "sha256": "a18eee1db1783975a6232e2e4ed95be9d0f11527f15cb7835c31c716244029ec"
+      },
+      "state": "preparing",
+      "target_digest": "0c9ee1ee87f6e9c37e11f094e6e7c7589340493b164b49f0043598a20b23ce02"
+    }
+  }
 }
